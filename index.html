@@ -4,78 +4,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catastro 171-2025</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
 <style>
+/* ---------- paleta: verde gris tonal, con láminas ----------
+   --edge    borde fino de cada elemento
+   --plate   lámina desplazada detrás de tarjetas y bloques
+   --plate-2 lámina de lo que flota sobre el mapa (y acento del riel)
+   --tile    cifras de la ficha, un tono bajo --surface-2
+   El lienzo del plano lee de aquí --s-*, --g-*, --b-*, --rd*, --w*. */
 :root{
-  --bg:#E9E9F4; --surface:#FFFFFF; --surface-2:#F2F2F9; --sunk:#E5E5F0; --field:#FFFFFF;
-  --ink:#15152A; --ink-2:#4A4A68; --ink-3:#7B7B98; --line:#DEDEEC;
-  --rio:#574AD4; --rio-soft:#E9E6FC; --rio-ink:#FFFFFF;
-  --ok:#2C8259; --warn:#B27C0B; --bad:#B0322B; --idle:#5D6E92; --disc:#2B6CB0;
-  --glass:rgba(255,255,255,.80); --glass-line:rgba(120,118,180,.20);
-  --glass-shadow:0 20px 50px -30px rgba(45,40,100,.55), inset 0 1px 0 rgba(255,255,255,.75);
-  --s-sky:#E7E7F4; --s-ground:#F3F3FA; --s-grid:#E0E0EE; --s-road:#DEDEEB; --s-road-2:#D0D0E1;
-  --s-top:#EFEFF7; --s-wa:#E1E1EC; --s-wb:#D5D5E3; --s-shadow:rgba(60,55,115,.13); --s-water:#CBDCF0; --g-base:#E2E2EC; --g-blk:#E9E9F1; --g-grn:#D2E6BF; --rd:#FCFCFF; --rd-k:#BABACF; --rd-m:rgba(150,150,180,.55); --b-top:#F2F2F8; --b-a:#DEDEEA; --b-b:#C5C5D9; --b-line:rgba(96,92,150,.22); --w1:#4D93BF; --w2:#96C9E2; --w3:rgba(255,255,255,.62);
+  color-scheme:light;
+  --bg:#E3EBE8; --surface:#FFFFFF; --surface-2:#EEF4F1; --tile:#E1EBE7; --sunk:#E3EBE8; --field:#FFFFFF;
+  --ink:#16201D; --ink-2:#44524D; --ink-3:#6F7E79; --line:#C9D6D1;
+  --rio:#0F766E; --rio-soft:#D5ECE8; --rio-ink:#FFFFFF;
+  --ok:#2C8259; --warn:#B27C0B; --bad:#B0322B; --idle:#5D6E8A; --disc:#2B6CB0;
+  --edge:#1E3A34; --plate:#BFD4CD; --plate-2:#0F766E; --rail:#16201D; --rail-ink:#9FB0AA; --head:#FFFFFF;
+  --glass:#FFFFFF; --glass-line:var(--edge); --glass-shadow:none;
+  --s-sky:#E3EBE8; --s-ground:#F4F8F6; --s-shadow:rgba(30,58,52,.13); --s-water:#B9D9E2;
+  --g-base:#E1E8E5; --g-blk:#E9EFEC; --g-grn:#CFE4C9; --rd:#FFFFFF; --rd-k:#B5C3BE; --rd-m:rgba(120,145,138,.5);
+  --b-top:#F1F5F3; --b-a:#DCE4E1; --b-b:#CFD9D5; --b-line:rgba(30,58,52,.16);
+  --w1:#3F8FA8; --w2:#8FC7D6; --w3:rgba(255,255,255,.62);
 }
-:root:not([data-theme="light"]){ color-scheme:light dark; }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0D0D19; --surface:#17172B; --surface-2:#1F1F36; --sunk:#121223; --field:#15152A;
-    --ink:#E8E8F4; --ink-2:#A6A6C3; --ink-3:#77779B; --line:#2A2A46;
-    --rio:#8D7DFF; --rio-soft:#241F4E; --rio-ink:#12102A;
-    --ok:#4BB27E; --warn:#D9A22E; --bad:#E0564E; --idle:#8A97C0; --disc:#63B0EE;
-    --glass:rgba(23,23,43,.78); --glass-line:rgba(160,155,235,.16);
-    --glass-shadow:0 20px 50px -28px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06);
-    --s-sky:#0B0B16; --s-ground:#111121; --s-grid:#191930; --s-road:#1B1B31; --s-road-2:#141427;
-    --s-top:#22223C; --s-wa:#1B1B33; --s-wb:#15152A; --s-shadow:rgba(0,0,0,.45); --s-water:#122840; --g-base:#0F0F18; --g-blk:#1B1B29; --g-grn:#1A2B1D; --rd:#2E2E44; --rd-k:#40405C; --rd-m:rgba(200,206,238,.40); --b-top:#2C2C49; --b-a:#22223C; --b-b:#17172B; --b-line:rgba(150,145,220,.20); --w1:#0A2438; --w2:#18496A; --w3:rgba(160,225,255,.34);
-  }
-}
+/* medio: grafito verdoso, sin llegar al negro */
 :root[data-theme="medio"]{
   color-scheme:dark;
-  --bg:#2B2E45; --surface:#363A55; --surface-2:#414664; --sunk:#242740; --field:#343852;
-  --ink:#F0F1F9; --ink-2:#C2C5DA; --ink-3:#969AB6; --line:#4A4F6D;
-  --rio:#A294FF; --rio-soft:#434080; --rio-ink:#15122E;
-  --ok:#5FC893; --warn:#E6B554; --bad:#EC8077; --idle:#A3AFD0; --disc:#7CC0F2;
-  --glass:rgba(54,58,85,.84); --glass-line:rgba(185,188,235,.22);
-  --glass-shadow:0 20px 50px -28px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
-  --s-sky:#272B42; --s-ground:#31354F; --s-grid:#3A3F5C; --s-road:#3E4363; --s-road-2:#343855;
-  --s-top:#454A6C; --s-wa:#3B4060; --s-wb:#313553; --s-shadow:rgba(0,0,0,.32); --s-water:#265070;
-  --g-base:#31354D; --g-blk:#3A3F5A; --g-grn:#35533E; --rd:#5A6084; --rd-k:#6C7399; --rd-m:rgba(220,224,248,.44);
-  --b-top:#535977; --b-a:#464B6A; --b-b:#3A3F5A; --b-line:rgba(175,180,235,.24);
-  --w1:#1D3F58; --w2:#2D6284; --w3:rgba(175,225,252,.34);
+  --bg:#26302D; --surface:#33403C; --surface-2:#3B4945; --tile:#43524D; --sunk:#222B28; --field:#2E3A36;
+  --ink:#EEF3F1; --ink-2:#C2CFCA; --ink-3:#96A6A0; --line:#4C5D57;
+  --rio:#3CC0AE; --rio-soft:#2E5650; --rio-ink:#0E1B18;
+  --ok:#5FC893; --warn:#E6B554; --bad:#EC8077; --idle:#A3B3C6; --disc:#7CC0F2;
+  --edge:#121B19; --plate:#2D524B; --plate-2:#3CC0AE; --rail:#1A2321; --rail-ink:#8FA39C; --head:#2C3734;
+  --glass:#33403C;
+  --s-sky:#26302D; --s-ground:#2F3A37; --s-shadow:rgba(0,0,0,.30); --s-water:#24505A;
+  --g-base:#2E3936; --g-blk:#37433F; --g-grn:#34503F; --rd:#5B6A65; --rd-k:#6E7E78; --rd-m:rgba(225,238,233,.42);
+  --b-top:#53625D; --b-a:#45534E; --b-b:#3A4743; --b-line:rgba(190,215,206,.22);
+  --w1:#1E4049; --w2:#2C6370; --w3:rgba(175,232,240,.32);
 }
+/* oscuro: casi negro verdoso; los bordes se aclaran para que el contorno se vea */
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0D0D19; --surface:#17172B; --surface-2:#1F1F36; --sunk:#121223; --field:#15152A;
-  --ink:#E8E8F4; --ink-2:#A6A6C3; --ink-3:#77779B; --line:#2A2A46;
-  --rio:#8D7DFF; --rio-soft:#241F4E; --rio-ink:#12102A;
-  --ok:#4BB27E; --warn:#D9A22E; --bad:#E0564E; --idle:#8A97C0; --disc:#63B0EE;
-  --glass:rgba(23,23,43,.78); --glass-line:rgba(160,155,235,.16);
-  --glass-shadow:0 20px 50px -28px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06);
-  --s-sky:#0B0B16; --s-ground:#111121; --s-grid:#191930; --s-road:#1B1B31; --s-road-2:#141427;
-  --s-top:#22223C; --s-wa:#1B1B33; --s-wb:#15152A; --s-shadow:rgba(0,0,0,.45); --s-water:#122840; --g-base:#0F0F18; --g-blk:#1B1B29; --g-grn:#1A2B1D; --rd:#2E2E44; --rd-k:#40405C; --rd-m:rgba(200,206,238,.40); --b-top:#2C2C49; --b-a:#22223C; --b-b:#17172B; --b-line:rgba(150,145,220,.20); --w1:#0A2438; --w2:#18496A; --w3:rgba(160,225,255,.34);
+  --bg:#0C1110; --surface:#151C1A; --surface-2:#1B2421; --tile:#222D2A; --sunk:#0A0E0D; --field:#111816;
+  --ink:#E6EFEC; --ink-2:#A9B8B3; --ink-3:#73847E; --line:#2A3632;
+  --rio:#34C2B0; --rio-soft:#173C36; --rio-ink:#06110F;
+  --ok:#4BB27E; --warn:#D9A22E; --bad:#E0564E; --idle:#8A9BB0; --disc:#63B0EE;
+  --edge:#3E534C; --plate:#1D3A34; --plate-2:#34C2B0; --rail:#070A09; --rail-ink:#71837D; --head:#111816;
+  --glass:#151C1A;
+  --s-sky:#0A0E0D; --s-ground:#101614; --s-shadow:rgba(0,0,0,.5); --s-water:#0E2A30;
+  --g-base:#0E1312; --g-blk:#171F1C; --g-grn:#142A1E; --rd:#2C3834; --rd-k:#3D4B46; --rd-m:rgba(200,225,216,.36);
+  --b-top:#26322E; --b-a:#1D2724; --b-b:#161E1B; --b-line:rgba(150,190,176,.16);
+  --w1:#0B2429; --w2:#12404A; --w3:rgba(120,210,225,.26);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0; background:var(--bg); color:var(--ink); padding-bottom:86px;
-  font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Barlow Condensed","Public Sans",sans-serif; font-weight:600; letter-spacing:.01em; text-wrap:balance; margin:0}
-.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-variant-numeric:tabular-nums}
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif; font-weight:600; letter-spacing:.01em; text-wrap:balance; margin:0}
+.mono{font-family:"Roboto Mono",ui-monospace,Menlo,monospace; font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--rio); outline-offset:2px; border-radius:4px}
 button,input,select{font:inherit; color:inherit}
 .wrap{max-width:1320px; margin:0 auto; padding-inline:18px}
-.glass{background:var(--glass); backdrop-filter:blur(16px) saturate(1.25); -webkit-backdrop-filter:blur(16px) saturate(1.25);
-  border:1px solid var(--glass-line); box-shadow:var(--glass-shadow)}
+/* lámina: borde fino y una hoja sólida corrida detrás (sin desenfoque ni sombra difusa) */
+.glass{background:var(--glass); border:1.5px solid var(--edge); box-shadow:6px 6px 0 0 var(--plate-2)}
 
 /* ---------- cabecera ---------- */
 header.top{padding-block:16px 12px}
 .top-in{display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center}
-.mark{width:32px; height:32px; border-radius:9px; background:var(--rio); color:var(--rio-ink); display:grid; place-items:center;
-  font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:17px; flex:none; letter-spacing:.02em}
 .brand h1{font-size:19px; line-height:1.1; letter-spacing:.02em; text-transform:uppercase}
 .brand p{margin:0; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em; text-transform:uppercase; font-family:"Barlow Condensed",sans-serif; font-weight:600}
 .idchips{display:flex; gap:7px; margin-left:auto; flex-wrap:wrap; align-items:center}
 .idchip{border-radius:999px; padding:5px 13px; font-size:12px; display:flex; gap:7px; align-items:center; border:1px solid var(--line); background:var(--surface)}
-.idchip b{font-family:"IBM Plex Mono",monospace; font-weight:500; font-variant-numeric:tabular-nums}
+.idchip b{font-family:"Roboto Mono",monospace; font-weight:500; font-variant-numeric:tabular-nums}
 .idchip span{color:var(--ink-3)}
 .saveState{display:flex; align-items:center; gap:7px; font-size:11.5px; color:var(--ink-3); white-space:nowrap; border-radius:999px; padding:5px 13px; border:1px solid var(--line); background:var(--surface)}
 .saveState i{width:7px; height:7px; border-radius:50%; background:var(--idle); flex:none}
@@ -112,7 +109,7 @@ main{padding-bottom:10px}
 .sc-right{display:flex; gap:9px; align-items:center; flex-wrap:wrap}
 .live{border-radius:999px; padding:7px 14px; font-size:12.5px; display:flex; align-items:center; gap:8px}
 .live i{width:7px; height:7px; border-radius:50%; background:var(--ok); flex:none; box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
-.live b{font-family:"IBM Plex Mono",monospace; font-weight:500; font-variant-numeric:tabular-nums}
+.live b{font-family:"Roboto Mono",monospace; font-weight:500; font-variant-numeric:tabular-nums}
 .zoom{border-radius:999px; padding:4px; display:flex; gap:2px}
 .zoom button{appearance:none; background:transparent; border:0; width:30px; height:30px; border-radius:50%; cursor:pointer; color:var(--ink-2); font-size:15px; line-height:1; display:grid; place-items:center}
 .zoom button:hover{background:var(--surface-2); color:var(--ink)}
@@ -126,11 +123,11 @@ main{padding-bottom:10px}
 .sres{position:absolute; z-index:13; left:0; right:0; top:calc(100% + 6px); border-radius:12px; padding:5px; max-height:290px; overflow:auto; display:grid; gap:1px}
 .sres button{appearance:none; background:transparent; border:0; text-align:left; cursor:pointer; padding:7px 9px; border-radius:8px; display:grid; grid-template-columns:26px 1fr auto; gap:9px; align-items:baseline; width:100%}
 .sres button:hover,.sres button.on{background:var(--rio-soft)}
-.sres .ix{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--rio)}
+.sres .ix{font-family:"Roboto Mono",monospace; font-size:11px; color:var(--rio)}
 .sres .nm{font-size:13px; line-height:1.2}
 .sres .nm em{font-style:normal; background:color-mix(in srgb,var(--rio) 22%,transparent); border-radius:3px}
 .sres .sg{display:block; font-size:11px; color:var(--ink-3)}
-.sres .ct{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-3)}
+.sres .ct{font-family:"Roboto Mono",monospace; font-size:11px; color:var(--ink-3)}
 .sres .none{padding:9px; font-size:12.5px; color:var(--ink-3)}
 .gp-tools{margin-left:auto; display:flex; gap:2px; align-self:flex-start}
 .gp-tools button{appearance:none; background:transparent; border:0; width:27px; height:27px; border-radius:8px; cursor:pointer; color:var(--ink-3); display:grid; place-items:center}
@@ -150,7 +147,7 @@ main{padding-bottom:10px}
 .gp-tog svg{width:16px; height:16px}
 .gp-tools .sep{width:1px; align-self:stretch; background:var(--line); margin:2px 3px}
 .gp-h{display:flex; align-items:baseline; gap:8px}
-.gp-h .no{font-family:"IBM Plex Mono",monospace; font-size:11px; background:var(--rio); color:var(--rio-ink); padding:1px 6px; border-radius:5px; flex:none}
+.gp-h .no{font-family:"Roboto Mono",monospace; font-size:11px; background:var(--rio); color:var(--rio-ink); padding:1px 6px; border-radius:5px; flex:none}
 .gp-h .ca{font-family:"Barlow Condensed",sans-serif; font-weight:600; text-transform:uppercase; font-size:17px; letter-spacing:.03em; line-height:1.08}
 .gp-s{font-size:11.5px; color:var(--ink-3); line-height:1.3; margin-top:-6px}
 .alert{border-radius:12px; padding:11px 12px; background:var(--rio); color:var(--rio-ink)}
@@ -161,7 +158,7 @@ main{padding-bottom:10px}
 .alert.calm .k{color:var(--ink-3); opacity:1}
 .tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
 .tile{background:var(--surface-2); border-radius:10px; padding:7px 8px; text-align:left}
-.tile b{display:block; font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:16px; line-height:1.15; font-variant-numeric:tabular-nums}
+.tile b{display:block; font-family:"Roboto Mono",monospace; font-weight:500; font-size:16px; line-height:1.15; font-variant-numeric:tabular-nums}
 .tile span{display:block; font-size:9px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-3); margin-top:1px}
 .blk{background:var(--surface-2); border-radius:12px; padding:10px 11px}
 .blk > h4{margin:0 0 7px; font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.09em; color:var(--ink-3)}
@@ -175,7 +172,7 @@ main{padding-bottom:10px}
 .entity::after{content:""; position:absolute; left:50%; top:100%; width:1px; height:26px; background:var(--glass-line); transform:translateX(-50%)}
 
 .ticks{position:absolute; right:16px; top:50%; transform:translateY(-50%); z-index:5; display:flex; flex-direction:column; gap:1px; align-items:flex-end}
-.tick{appearance:none; background:transparent; border:0; cursor:pointer; display:flex; align-items:center; gap:7px; padding:2px 0; color:var(--ink-3); font-size:10.5px; font-family:"IBM Plex Mono",monospace}
+.tick{appearance:none; background:transparent; border:0; cursor:pointer; display:flex; align-items:center; gap:7px; padding:2px 0; color:var(--ink-3); font-size:10.5px; font-family:"Roboto Mono",monospace}
 .tick s{display:block; width:16px; height:2px; background:currentColor; border-radius:1px; text-decoration:none; opacity:.55}
 .tick:hover{color:var(--ink)}
 .tick[aria-pressed="true"]{color:var(--rio); font-weight:500}
@@ -187,7 +184,7 @@ main{padding-bottom:10px}
 .detail .dh span{font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-family:"Barlow Condensed",sans-serif; font-weight:600}
 .detail dl{display:grid; grid-template-columns:auto 1fr; gap:1px 14px; margin:7px 0 0}
 .detail dt{font-size:11.5px; color:var(--ink-3)}
-.detail dd{margin:0; font-family:"IBM Plex Mono",monospace; font-size:12px; text-align:right; font-variant-numeric:tabular-nums}
+.detail dd{margin:0; font-family:"Roboto Mono",monospace; font-size:12px; text-align:right; font-variant-numeric:tabular-nums}
 .detail .pc{margin-top:7px; font-size:11.5px; border-radius:7px; padding:3px 8px; display:inline-block}
 .hint{margin:9px 2px 0; font-size:12.5px; color:var(--ink-3)}
 @media (max-width:860px){
@@ -199,12 +196,12 @@ main{padding-bottom:10px}
 /* ---------- tarjetas y estadística ---------- */
 .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(138px,1fr)); gap:10px}
 .kpi{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:13px 15px 14px}
-.kpi b{display:block; font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:26px; line-height:1.12; font-variant-numeric:tabular-nums}
+.kpi b{display:block; font-family:"Roboto Mono",monospace; font-weight:500; font-size:26px; line-height:1.12; font-variant-numeric:tabular-nums}
 .kpi span{display:block; font-size:10px; text-transform:uppercase; letter-spacing:.09em; color:var(--ink-3); margin-top:2px}
 .kpi em{font-style:normal; font-size:12px; color:var(--ink-2)}
 .kpi.hero{background:var(--rio); border-color:transparent; color:var(--rio-ink)}
 .kpi.hero span{color:var(--rio-ink); opacity:.72}
-.kpi .dlt{font-size:11.5px; font-family:"IBM Plex Mono",monospace}
+.kpi .dlt{font-size:11.5px; font-family:"Roboto Mono",monospace}
 .kpi.hero .dlt{opacity:.85}
 .up{color:var(--warn)} .dn{color:var(--bad)} .eq{color:var(--ok)}
 .kpi.hero .up,.kpi.hero .dn,.kpi.hero .eq{color:var(--rio-ink)}
@@ -218,7 +215,7 @@ main{padding-bottom:10px}
 .card > .bd{padding:11px 15px 15px}
 .meters{display:grid; gap:11px}
 .meter .mh{display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; color:var(--ink-2); gap:10px}
-.meter .mh b{font-family:"IBM Plex Mono",monospace; font-weight:500; color:var(--ink); font-variant-numeric:tabular-nums}
+.meter .mh b{font-family:"Roboto Mono",monospace; font-weight:500; color:var(--ink); font-variant-numeric:tabular-nums}
 .meter .tr{height:9px; background:var(--sunk); border-radius:999px; overflow:hidden; margin-top:4px}
 .meter .fl{display:block; height:100%; background:var(--rio); border-radius:999px}
 .meter.over .fl{background:var(--warn)}
@@ -227,18 +224,18 @@ main{padding-bottom:10px}
 .bar .nm{color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .bar .tr{display:block; height:12px; background:var(--sunk); border-radius:999px; overflow:hidden}
 .bar .fl{display:block; height:100%; background:var(--rio); border-radius:999px}
-.bar .vl{text-align:right; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-2)}
+.bar .vl{text-align:right; font-family:"Roboto Mono",monospace; font-size:12px; color:var(--ink-2)}
 .stack{display:flex; gap:2px; height:22px; margin-bottom:9px}
 .stack span{border-radius:3px}
 .stleg{display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:5px 12px; font-size:12.5px}
 .stleg div{display:flex; align-items:center; gap:7px}
-.stleg b{margin-left:auto; font-family:"IBM Plex Mono",monospace; font-weight:500; font-variant-numeric:tabular-nums}
+.stleg b{margin-left:auto; font-family:"Roboto Mono",monospace; font-weight:500; font-variant-numeric:tabular-nums}
 .sw{width:11px; height:11px; border-radius:3px; flex:none}
 .difs{display:grid; gap:5px; max-height:188px; overflow:auto}
 .dif{display:grid; grid-template-columns:26px 1fr auto; gap:9px; align-items:baseline; font-size:12.5px; cursor:pointer; padding:3px 4px; border-radius:6px}
 .dif:hover{background:var(--surface-2)}
-.dif .ix{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-3)}
-.dif .dv{font-family:"IBM Plex Mono",monospace; font-weight:500}
+.dif .ix{font-family:"Roboto Mono",monospace; font-size:11px; color:var(--ink-3)}
+.dif .dv{font-family:"Roboto Mono",monospace; font-weight:500}
 .empty{font-size:13px; color:var(--ink-3); margin:0}
 .tbl-wrap{max-height:440px; overflow:auto; border-top:1px solid var(--line)}
 table{border-collapse:collapse; width:100%; font-size:12.5px}
@@ -246,7 +243,7 @@ thead th{position:sticky; top:0; background:var(--surface-2); text-align:left; f
 tbody td{padding:6px 12px; border-bottom:1px solid var(--line); vertical-align:top}
 tbody tr[data-n]{cursor:pointer}
 tbody tr:hover{background:var(--surface-2)}
-td.n{font-family:"IBM Plex Mono",monospace; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+td.n{font-family:"Roboto Mono",monospace; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
 .pill{display:inline-flex; align-items:center; gap:5px; font-size:11px; padding:1px 8px 2px; border-radius:999px; white-space:nowrap; border:1px solid}
 .pill i{width:6px; height:6px; border-radius:50%; background:currentColor; flex:none}
 .p-act{color:var(--ok); border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
@@ -264,7 +261,7 @@ td.n{font-family:"IBM Plex Mono",monospace; text-align:right; font-variant-numer
 .btn{appearance:none; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 15px; font-size:13px; cursor:pointer}
 .btn:hover{border-color:var(--rio); color:var(--rio)}
 .totbar{position:sticky; top:12px; z-index:12; display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; padding:12px 16px; border-radius:14px; margin-bottom:14px}
-.totbar .eqn{font-family:"IBM Plex Mono",monospace; font-size:18px; font-variant-numeric:tabular-nums}
+.totbar .eqn{font-family:"Roboto Mono",monospace; font-size:18px; font-variant-numeric:tabular-nums}
 .totbar .eqn b{font-weight:500} .totbar .eqn .r{color:var(--rio); font-weight:500}
 .totbar .tgt{font-size:12.5px; color:var(--ink-2)}
 .recon{display:grid; grid-template-columns:repeat(auto-fill,minmax(272px,1fr)); gap:10px}
@@ -273,7 +270,7 @@ td.n{font-family:"IBM Plex Mono",monospace; text-align:right; font-variant-numer
 .papelera h3 .mono{font-size:12px; color:var(--ink-3); margin-left:6px}
 .papelera .cap{font-size:12px; color:var(--ink-3); margin:3px 0 9px}
 .pp{display:flex; align-items:center; gap:10px; padding:7px 0; border-top:1px solid var(--line); font-size:13px}
-.pp .no{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:1px 6px; border-radius:5px; flex:none}
+.pp .no{font-family:"Roboto Mono",monospace; font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:1px 6px; border-radius:5px; flex:none}
 .pp-t{flex:1; min-width:0; color:var(--ink-2)} .pp-t b{color:var(--ink); font-weight:600}
 .pp-c{font-size:11.5px; color:var(--ink-3); white-space:nowrap}
 .mini.danger{color:var(--bad)}
@@ -287,7 +284,7 @@ td.n{font-family:"IBM Plex Mono",monospace; text-align:right; font-variant-numer
 .rc-go:focus-visible{outline:2px solid var(--rio); outline-offset:3px; border-radius:4px}
 .rc-pin{width:14px; height:14px; flex:none; align-self:center; margin-left:auto; color:var(--ink-3); opacity:.55}
 .rc-go:hover .rc-pin{color:var(--rio); opacity:1}
-.rc-h .no{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:1px 6px; border-radius:5px; flex:none}
+.rc-h .no{font-family:"Roboto Mono",monospace; font-size:11px; color:var(--ink-3); background:var(--surface-2); padding:1px 6px; border-radius:5px; flex:none}
 .rc-h .ca{font-family:"Barlow Condensed",sans-serif; font-weight:600; text-transform:uppercase; font-size:15.5px; letter-spacing:.03em; line-height:1.1}
 .rc-s{font-size:11.5px; color:var(--ink-3); line-height:1.3; margin-top:-5px}
 .waf{display:flex; flex-wrap:wrap; gap:3px; min-height:11px}
@@ -297,21 +294,21 @@ td.n{font-family:"IBM Plex Mono",monospace; text-align:right; font-variant-numer
 .fields{display:grid; grid-template-columns:1fr 1fr; gap:7px}
 .f{display:flex; flex-direction:column; gap:2px}
 .f label{font-size:9.5px; text-transform:uppercase; letter-spacing:.09em; color:var(--ink-3); font-family:"Barlow Condensed",sans-serif; font-weight:600}
-.f input,.f select{background:var(--field); border:1px solid var(--line); border-radius:8px; padding:5px 8px; font-size:12.5px; width:100%; font-family:"IBM Plex Mono",monospace}
+.f input,.f select{background:var(--field); border:1px solid var(--line); border-radius:8px; padding:5px 8px; font-size:12.5px; width:100%; font-family:"Roboto Mono",monospace}
 .f input:focus,.f select:focus{border-color:var(--rio)}
 .obs{display:block; width:100%; box-sizing:border-box; background:var(--field); color:inherit; border:1px solid var(--line); border-radius:8px;
-  padding:6px 8px; font:13px/1.45 "Public Sans",sans-serif; resize:vertical; min-height:2.6em}
+  padding:6px 8px; font:13px/1.45 Inter,sans-serif; resize:vertical; min-height:2.6em}
 .obs:focus{outline:none; border-color:var(--rio)}
 .blk > h4 label{cursor:text}
 .f.wide{grid-column:1/-1}
-.f select{font-family:"Public Sans",sans-serif}
-.rc-f{display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-3); margin-top:auto; padding-top:2px}
+.f select{font-family:Inter,sans-serif}
+.rc-f{display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-family:"Roboto Mono",monospace; font-size:11.5px; color:var(--ink-3); margin-top:auto; padding-top:2px}
 .rc-f b{color:var(--ink); font-weight:500}
-.dbadge{font-family:"IBM Plex Mono",monospace; font-size:10.5px; padding:1px 6px; border-radius:5px; border:1px solid}
+.dbadge{font-family:"Roboto Mono",monospace; font-size:10.5px; padding:1px 6px; border-radius:5px; border:1px solid}
 .d-eq{color:var(--ink-3); border-color:var(--line)}
 .d-up{color:var(--warn); border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
 .d-dn{color:var(--bad); border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
-.gbadge{font-family:"IBM Plex Mono",monospace; font-size:10.5px; padding:1px 6px; white-space:nowrap; border-radius:5px; border:1px solid var(--rio); color:var(--rio)}
+.gbadge{font-family:"Roboto Mono",monospace; font-size:10.5px; padding:1px 6px; white-space:nowrap; border-radius:5px; border:1px solid var(--rio); color:var(--rio)}
 .gbadge.prov{border-color:var(--line); color:var(--ink-3)}
 .gbadge.none{border-color:color-mix(in srgb,var(--bad) 45%,transparent); color:var(--bad)}
 .mini{appearance:none; background:transparent; border:1px solid var(--line); border-radius:6px; padding:1px 7px; font-size:11px; cursor:pointer; color:var(--ink-3)}
@@ -346,11 +343,134 @@ footer p{margin:0 0 5px}
 .mini[aria-pressed="true"]{background:var(--surface-2); color:var(--ink); border-color:var(--ink-3)}
 .gbadge.add{color:var(--ok)}
 .gbadge.rehacer{color:var(--warn)}
+/* =================================================================
+   DISEÑO · visor a pantalla completa con láminas
+   Estructura: riel de navegación a la izquierda, cabecera compacta,
+   plano de borde a borde. Cada elemento lleva borde fino (--edge) y
+   una lámina sólida corrida detrás: --plate-2 en lo que flota sobre
+   el plano, --plate en tarjetas y bloques. En pantallas angostas el
+   riel pasa a barra inferior.
+   ================================================================= */
+body{padding:0 0 0 76px; overflow-x:hidden}
+.wrap{max-width:none; padding-inline:0}
+h1,h2,h3{font-family:Inter,sans-serif; letter-spacing:0}
+
+/* cabecera */
+header.top{height:52px; padding:0 16px; display:flex; align-items:center; background:var(--head); border-bottom:1.5px solid var(--edge)}
+.top-in{width:100%; flex-wrap:nowrap}
+.brand h1{font-size:16px; font-weight:700; letter-spacing:0; text-transform:none}
+.brand p{font-family:Inter,sans-serif; font-size:11.5px; font-weight:500; letter-spacing:0; text-transform:none}
+.idchip,.saveState,.theme{border-radius:6px; background:var(--surface-2); border:1.5px solid var(--edge); box-shadow:3px 3px 0 0 var(--plate)}
+.theme button{border-radius:4px}
+.theme button[aria-pressed="true"]{background:var(--rio); color:var(--rio-ink); box-shadow:none}
+
+/* riel de navegación */
+.dock{left:0; top:0; bottom:0; transform:none; width:76px; flex-direction:column; justify-content:flex-start; gap:4px;
+  padding:62px 6px 0; border-radius:0; border:0; box-shadow:none; background:var(--rail)}
+.dock button{flex-direction:column; gap:4px; padding:10px 0; border-radius:8px; font-size:10px; color:var(--rail-ink); white-space:normal}
+.dock button svg{width:20px; height:20px}
+.dock button:hover{color:#fff}
+.dock button[aria-selected="true"],.dock button[aria-selected="true"]:hover{background:var(--plate-2); color:var(--rio-ink)}
+
+/* plano a pantalla completa */
+#pa .scene{height:calc(100vh - 52px); min-height:520px; border-radius:0; border:0; background:var(--s-sky)}
+#pa .hint{display:none}
+.panel:not(#pa){padding:20px 24px}
+footer{margin:0; padding:18px 24px 22px}
+.lead h2{font-size:21px; text-transform:none; letter-spacing:0}
+
+/* lo que flota sobre el plano */
+.gpanel{top:64px; left:12px; bottom:12px; width:320px; border-radius:10px; padding:13px 18px 18px 13px}
+.sc-top{left:344px; right:12px; top:12px; gap:8px; flex-wrap:nowrap}
+.search{flex:0 1 260px; min-width:180px}
+.sc-right{flex-wrap:nowrap; margin-left:auto}
+.scope{margin-inline:0}
+.search .fld,.scope,.zoom,.live,.sres{border-radius:8px}
+.scope button,.zoom button,.newtr button{border-radius:6px}
+.scope button[aria-pressed="true"]{background:var(--rio); color:var(--rio-ink)}
+.baseflag{border-radius:6px}
+.entity,.detail{border-radius:8px; box-shadow:4px 4px 0 0 var(--plate-2)}
+
+/* bloques de la ficha y del editor */
+.blk{background:var(--surface-2); border:1.5px solid var(--edge); border-radius:8px; box-shadow:4px 4px 0 0 var(--plate)}
+.blk > h4{font-family:Inter,sans-serif; font-size:12px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--ink-2)}
+.tile{background:var(--tile); border:1.5px solid var(--edge); border-radius:8px; box-shadow:3px 3px 0 0 var(--plate)}
+
+/* tarjetas, cifras y barras de Panel y Conciliación */
+.card,.kpi,.rc,.papelera,.notice{background:var(--surface); border:1.5px solid var(--edge); border-radius:8px; box-shadow:6px 6px 0 0 var(--plate)}
+.totbar{border-radius:8px; box-shadow:6px 6px 0 0 var(--plate)}
+.notice{border-left-width:1.5px}
+.kpi.hero{background:var(--rio); color:var(--rio-ink); box-shadow:6px 6px 0 0 var(--edge)}
+.card > h3{font-size:15px; font-weight:600; text-transform:none; letter-spacing:0}
+.rc-h .ca{font-family:Inter,sans-serif; font-weight:600; text-transform:none; letter-spacing:0; font-size:15px}
+.papelera h3{text-transform:none; letter-spacing:0}
+
+/* controles */
+.btn{background:var(--surface); border:1.5px solid var(--edge); border-radius:8px; box-shadow:3px 3px 0 0 var(--edge)}
+.btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 0 var(--edge)}
+.btn.primary{background:var(--rio); border-color:var(--edge); color:var(--rio-ink)}
+.f input,.f select,.obs{background:var(--field); border:1.5px solid var(--line)}
+.f input:focus,.f select:focus,.obs:focus{border-color:var(--rio)}
+
+/* ---------- pantallas angostas: el riel pasa a barra inferior ---------- */
+@media (max-width:860px){
+  body{padding:0 0 76px}
+  header.top{height:auto; padding:10px 12px}
+  .top-in{flex-wrap:wrap}
+  .dock{top:auto; right:0; bottom:0; width:auto; height:64px; flex-direction:row; justify-content:space-around;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom)); border-top:1.5px solid var(--edge)}
+  .dock button{flex:1; font-size:11px}
+  #pa .scene{height:clamp(430px, 62vh, 560px); min-height:0}
+  .gpanel{position:static; width:auto; margin:12px; padding:13px}
+  .sc-top{left:12px; right:12px; flex-wrap:wrap}
+  .sc-right{flex-wrap:wrap; margin-left:0}
+  .panel:not(#pa){padding:14px 12px}
+  footer{padding:16px 12px}
+}
+/* ---------- responsividad: anchos intermedios, celular y pantallas táctiles ---------- */
+.brand h1,.brand p,.live,.idchip,.saveState{white-space:nowrap}
+.idchips{flex-wrap:nowrap}
+.baseflag{max-width:min(440px, calc(100% - 372px))}     /* nunca encima de la ficha */
+footer .fid{font-weight:600; color:var(--ink-2)}
+@media (max-width:1340px) and (min-width:861px){
+  .sc-top{flex-wrap:wrap}
+  .sc-right{margin-left:auto}
+  .saveState{padding:5px 9px} .saveState span{display:none}
+}
+@media (max-width:1000px) and (min-width:861px){ .idchip span{display:none} .newtr button span{display:none} .newtr button{padding:0 9px} }
+@media (max-width:860px){
+  .baseflag{max-width:none}
+  .idchips{margin-left:0; width:100%}
+  .saveState span{display:none} .saveState{padding:5px 9px}
+}
+@media (max-width:600px){
+  .idchip{display:none}
+  .sc-top{gap:8px}
+  .sc-right{display:contents}
+  .search{order:1; flex:1 1 50%; min-width:0}     /* 50 % obliga a dos filas: buscador y +, escalas y zoom */
+  .search .fld,.search input{min-width:0}
+  .newtr{order:2}
+  .scope{order:3; flex:1 1 50%}
+  .scope button{flex:1}
+  .zoom:not(.newtr){order:4}
+  .live{display:none}
+  .newtr button span{display:none}
+  .newtr button{padding:0 11px}
+  .baseflag{font-size:10px; padding:3px 8px}
+}
+@media (pointer:coarse){
+  .theme button{padding:8px 12px; min-height:36px}
+  .scope button{padding:9px 14px; min-height:40px}
+  .zoom button{width:40px; height:40px}
+  .newtr button{height:40px}
+  .btn{min-height:40px}
+}
+/* después de la regla táctil, para que la angoste también allí */
+@media (max-width:400px){ .scope button{padding-inline:6px} .zoom:not(.newtr) button{width:36px} }
 </style>
 
 <header class="top wrap">
   <div class="top-in">
-    <div class="mark">V</div>
     <div class="brand">
       <h1>Catastro de estacionamientos</h1>
       <p>Inspección técnica de concesión · Valdivia</p>
@@ -481,6 +601,7 @@ footer p{margin:0 0 5px}
   </section>
 
   <footer>
+    <p class="fid">Propuesta Pública N° 171-2025 · ID 2282-185-LP25</p>
     <p>Geometría: 50 tramos del catastro, reajustados al eje de calzada real. Inventario base: Anexo N°3, «Cupos de estacionamientos en concesión» (713 existentes, 38 de discapacidad o reservados, 675 afectos a cobro), cifra del artículo 2° de la Ordenanza D.E. N° 8151-2025.</p>
     <p>Plano de 2,26 x 1,58 km. El trazado de calles y avenidas se tomó tal cual del visor de ArcGIS (servicio de teselas vectoriales del mapa base mundial de Esri, capa Road): 339 ejes y 51,7 km de calzada con su nombre y su jerarquía, copiados vértice a vértice, sin generalizar ni reinterpretar nada. El río y las áreas verdes provienen de OpenStreetMap. Los 50 tramos del catastro se apoyan sobre esos mismos ejes y los calzos se ubican junto a la solera según el ancho de la calle. Los edificios, por ahora, cubren sólo el centro y sus alturas son estimadas. Esta copia pública no incluye las anotaciones de terreno de la inspección: los 50 tramos aparecen con los cupos del Anexo N°3 y sin revisar.</p>
   </footer>
@@ -636,7 +757,7 @@ function totals(list){
 /* ================= persistencia ================= */
 var DB=null, LS='catastro171v1', pend={}, timer=null;
 var svEl=document.getElementById('sv'), svT=document.getElementById('svt');
-function setSave(cls,txt){ svEl.className='saveState '+cls; svT.textContent=txt; }
+function setSave(cls,txt){ svEl.className='saveState '+cls; svT.textContent=txt; svEl.title=txt; }   // el título queda cuando sólo se ve el punto
 function localSave(){ try{ var o={}; M.forEach(function(t){ o[t.n]=snapshot(t); });
   Object.keys(ELIM).forEach(function(n){ o[n]=docDe(n); }); localStorage.setItem(LS,JSON.stringify(o)); }catch(e){} }
 function localLoad(){ try{ var o=JSON.parse(localStorage.getItem(LS)||'null'); if(!o) return false;
@@ -2382,7 +2503,7 @@ function renderDonut(){
     s+='<path d="M'+x0.toFixed(2)+' '+y0.toFixed(2)+'A'+R+' '+R+' 0 '+big+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+
        'L'+x2.toFixed(2)+' '+y2.toFixed(2)+'A'+r+' '+r+' 0 '+big+' 0 '+x3.toFixed(2)+' '+y3.toFixed(2)+'Z" fill="var('+COL[ORDER[i]]+')"></path>';
   });
-  s+='<text x="66" y="63" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="21" fill="currentColor">'+total+'</text>';
+  s+='<text x="66" y="63" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="21" fill="currentColor">'+total+'</text>';
   s+='<text x="66" y="78" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" letter-spacing="1.2" fill="currentColor" opacity=".62">TRAMOS</text>';
   var dn=document.getElementById('donut'); dn.innerHTML=s; dn.style.color='var(--ink)';
   document.getElementById('dleg').innerHTML=ORDER.map(function(e,i){

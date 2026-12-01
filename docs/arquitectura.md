@@ -12,19 +12,32 @@ GitHub Pages lo sirve tal cual.
    línea de unos 190 KB.
 4. **`<script>`** — el guion completo, dentro de una IIFE.
 
-### Las paletas
+### Las paletas y el diseño
 
-Tres tonos, todos como variables CSS sobre `:root`:
+Tres tonos, todos como variables CSS:
 
 - claro: `:root` (por defecto)
 - medio: `:root[data-theme="medio"]`
-- oscuro: `:root[data-theme="dark"]` y el bloque bajo
-  `@media (prefers-color-scheme: dark)`
+- oscuro: `:root[data-theme="dark"]`
+
+La paleta es verde gris tonal: cada nivel es un tono del anterior. Además de
+los colores de texto y superficie, cada tono define el tratamiento de
+«láminas»:
+
+- `--edge` — borde fino de cada elemento.
+- `--plate` — lámina sólida corrida detrás de tarjetas y bloques.
+- `--plate-2` — lámina de lo que flota sobre el plano (y acento del riel).
+- `--rail`, `--rail-ink`, `--head`, `--tile` — riel, cabecera y cifras.
+
+La estructura (riel de navegación a la izquierda, cabecera compacta, plano a
+pantalla completa, barra inferior en pantallas angostas) está en la sección
+`DISEÑO` al final del `<style>`. No hay desenfoque ni sombras difusas.
 
 El selector está en la cabecera (`#tema`). `ponTema(v)` escribe el atributo
 `data-theme`, lo recuerda en `localStorage` bajo `catastro171tema`, y redibuja.
 **El lienzo relee los colores en cada repintado**, por eso basta con redibujar:
-`colors()` se llama dentro de `renderStatic()` y rellena el mapa `C`.
+`colors()` se llama dentro de `renderStatic()` y lee `--s-*`, `--g-*`, `--b-*`,
+`--rd*`, `--w*` y los colores de estado.
 
 `DARK` se deduce del brillo de `--s-sky`: si la media de sus canales es menor
 que 110, es un tono oscuro. Si se añade una paleta nueva, ese token tiene que
