@@ -41,5 +41,7 @@ OpenStreetMap para todo el marco.
 | Costados invertidos | Corregidos (tramos 7, 8, 9, 10, 20, 21, 37) |
 | Tramos agregados | Suman al total general, no en un grupo aparte |
 | Edición de los 50 | Permitida, conservando el trazo original para restaurar |
+| Eliminar tramos del Anexo | Permitido. Van a la papelera de Conciliación y se pueden restaurar |
+| Calle y tramo de los 50 | Editables; el Anexo original queda en `baseCalle` y `baseSeg` |
 | Tonos de interfaz | Tres: claro, medio y oscuro |
 | Copia pública | Sin anotaciones de terreno |

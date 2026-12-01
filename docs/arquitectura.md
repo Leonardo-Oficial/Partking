@@ -96,6 +96,14 @@ cortan cuadra.
   `[lado, distancia, esDiscapacidad]`. Si falta, se reparten solos.
 - `rev` — si el trazo ya fue rehecho y verificado.
 - `nuevo` — tramo agregado fuera del Anexo (numerados desde 101).
+- `baseCalle`, `baseSeg` — calle y tramo del Anexo. `calle` y `seg` se pueden
+  corregir a mano; sólo se guardan si difieren del Anexo.
+
+**Eliminar no destruye.** Cualquier tramo, del Anexo o agregado, se puede
+eliminar: `eliminarTramo(t)` lo saca de `M` y lo deja en `ELIM`, con su trazo
+intacto en `GBY`. Se guarda como documento con `del:1` y aparece en la papelera
+de Conciliación; `restaurarTramo(n)` lo devuelve. Los totales, el plano, la
+búsqueda y el panel sólo cuentan lo que está en `M`.
 
 ## El dibujo
 
@@ -146,6 +154,10 @@ Funciones de entrada: `edAbrir`, `edRender`, `edClick`, `edHover`, `edDown`,
 `window.__catastro` expone `scene`, `ed` y `cupPts` para las pruebas.
 
 ## Persistencia
+
+Las confirmaciones son de dos clics dentro de la página, con cuenta regresiva
+de 3 segundos (`armado(btn, texto)`):
+`confirm()` no existe en el visor de claude.ai, así que no se usa.
 
 `snapshot(t)` arma el documento de un tramo y `applyDoc(d)` lo aplica. En
 claude.ai se guarda en la base de datos del artefacto, colección `tramos`; fuera
